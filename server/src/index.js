@@ -16,6 +16,7 @@ const skillCatalog = ['JavaScript', 'React', 'Node.js', 'MongoDB', 'Express', 'H
 const suggestions = ['Add measurable outcomes to project descriptions.', 'Strengthen the professional summary with your target role.', 'Include links to relevant projects or a portfolio.']
 
 const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((origin) => origin.trim()).filter(Boolean)
+app.set('trust proxy', 1)
 app.use(cors({ origin: (origin, callback) => { if (!origin || allowedOrigins.includes(origin)) return callback(null, true); callback(new Error('Origin is not allowed.')) } }))
 app.use(express.json({ limit: '50kb' }))
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false }))
@@ -70,5 +71,5 @@ app.delete('/api/analyses/:id', requireAuth, async (request, response) => {
   response.status(204).send()
 })
 
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/resume_review').then(() => console.log('MongoDB connected')).catch(() => console.warn('MongoDB unavailable; start MongoDB for persistence.'))
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/resume_review', { serverSelectionTimeoutMS: 10000 }).then(() => console.log('MongoDB connected')).catch((error) => console.error(`MongoDB connection failed: ${error.message}`))
 app.listen(port, '0.0.0.0', () => console.log(`Resume Review API running on port ${port}`))
