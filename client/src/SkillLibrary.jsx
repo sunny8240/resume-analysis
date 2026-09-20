@@ -1,0 +1,18 @@
+import { useState } from 'react'
+
+const groups = [
+  { title: 'Core web', note: 'The building blocks of the web', color: 'blue', skills: [['HTML', 'Markup & structure'], ['CSS', 'Layout & styling'], ['JavaScript', 'Web programming'], ['TypeScript', 'Typed JavaScript']] },
+  { title: 'Frontend', note: 'Interfaces and user experience', color: 'green', skills: [['React', 'Component library'], ['Vue', 'Frontend framework'], ['Accessibility', 'Inclusive interfaces'], ['Testing', 'Quality & confidence']] },
+  { title: 'Backend', note: 'Services and application logic', color: 'orange', skills: [['Node.js', 'JavaScript runtime'], ['Express', 'Web framework'], ['REST API', 'Service design'], ['SQL', 'Relational data']] },
+  { title: 'Data & tools', note: 'Storage and developer workflow', color: 'violet', skills: [['MongoDB', 'Document database'], ['Python', 'General purpose'], ['Git', 'Version control'], ['Docker', 'Development environments']] },
+]
+
+const iconLetters = { HTML: '</>', CSS: '#', JavaScript: 'JS', TypeScript: 'TS', React: '⚛', Vue: 'V', Accessibility: 'A11y', Testing: '✓', 'Node.js': 'N', Express: 'Ex', 'REST API': '{}', SQL: 'DB', MongoDB: 'M', Python: 'Py', Git: '⌘', Docker: '▣' }
+
+export default function SkillLibrary() {
+  const [query, setQuery] = useState('')
+  const [activeCategory, setActiveCategory] = useState('All skills')
+  const filteredGroups = groups.map((group) => ({ ...group, skills: group.skills.filter(([name, note]) => (activeCategory === 'All skills' || group.title === activeCategory) && `${name} ${note}`.toLowerCase().includes(query.toLowerCase())) })).filter((group) => group.skills.length)
+  const total = groups.reduce((count, group) => count + group.skills.length, 0)
+  return <section className="page-section skill-library-page"><div className="page-intro"><div><span className="eyebrow">REFERENCE / SKILL LIBRARY</span><h2>Skills employers can recognise.</h2><p>Use this reference to understand the technical signals Resume Review checks in your PDF.</p></div><span className="count-badge">{total} tracked skills</span></div><div className="library-summary"><div className="library-summary-mark">R</div><div><strong>Technical skill reference</strong><span>Grouped by the way teams usually build software.</span></div><div className="library-summary-stat"><b>{total}</b><small>skills tracked</small></div><div className="library-summary-stat"><b>4</b><small>categories</small></div></div><div className="library-controls"><label className="library-search">⌕<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search skills or descriptions" /></label><div className="category-tabs">{['All skills', ...groups.map((group) => group.title)].map((category) => <button className={activeCategory === category ? 'active' : ''} key={category} onClick={() => setActiveCategory(category)}>{category}</button>)}</div></div><div className="library-grid">{filteredGroups.map((group) => <div className={`library-card library-card-${group.color}`} key={group.title}><div className="library-card-heading"><div><span className="section-kicker">{group.title.toUpperCase()}</span><p>{group.note}</p></div><b>{group.skills.length}</b></div><div className="library-skills">{group.skills.map(([skill, note]) => <div className="library-skill" key={skill}><span className="skill-logo">{iconLetters[skill]}</span><span><strong>{skill}</strong><small>{note}</small></span><b>→</b></div>)}</div></div>)}</div>{!filteredGroups.length && <div className="empty-page panel"><strong>No matching skills.</strong><span>Try JavaScript, databases, or accessibility.</span></div>}</section>
+}

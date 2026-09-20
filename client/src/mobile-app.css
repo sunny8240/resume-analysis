@@ -1,0 +1,84 @@
+/* Authenticated workspace mobile shell. Desktop layout is intentionally untouched. */
+@media (max-width: 680px) {
+  .app-shell { display: block; min-height: 100svh; padding-bottom: 70px; }
+  .app-shell .sidebar { position: fixed; z-index: 20; inset: 0 0 auto; width: 100%; height: 66px; display: flex; flex-direction: row; align-items: center; padding: 12px 18px; border: 0; border-bottom: 1px solid var(--line); box-shadow: 0 5px 20px #2029400a; }
+  .app-shell .sidebar .brand { margin: 0; }
+  .app-shell .sidebar .brand img { width: 32px; height: 32px; }
+  .app-shell .sidebar .brand span:last-child { font-size: 12px; }
+  .app-shell .sidebar .workspace-label { display: none; }
+  .app-shell .sidebar nav { position: fixed; z-index: 21; inset: auto 0 0; display: flex; align-items: stretch; gap: 0; width: 100%; height: 66px; padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); overflow-x: auto; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -5px 20px #2029400a; scrollbar-width: none; }
+  .app-shell .sidebar nav::-webkit-scrollbar { display: none; }
+  .app-shell .sidebar .nav-item { flex: 0 0 84px; width: 84px; min-height: 55px; padding: 7px 4px; gap: 4px; justify-content: center; flex-direction: column; align-items: center; border-radius: 7px; font-size: 9px; white-space: nowrap; }
+  .app-shell .sidebar .nav-item.active { background: #f1f3ff; }
+  .app-shell .sidebar .nav-dot { width: 6px; height: 6px; }
+  .app-shell .sidebar-bottom { display: none; }
+  .app-shell .main-content { width: 100%; max-width: none; padding: 91px 16px 28px; }
+  .app-shell .topbar { align-items: center; gap: 12px; }
+  .app-shell .topbar .eyebrow { font-size: 8px; letter-spacing: 1.2px; }
+  .app-shell .topbar h1 { margin-top: 4px; font-size: 23px; }
+  .app-shell .top-actions { margin-left: auto; }
+  .app-shell .top-actions .text-button { display: none; }
+  .app-shell .top-actions .primary-button { width: 42px; height: 42px; padding: 0; justify-content: center; font-size: 0; border-radius: 50%; box-shadow: 0 7px 16px #5266d940; }
+  .app-shell .top-actions .primary-button:first-letter { font-size: 20px; }
+  .app-shell .welcome-row { margin: 36px 0 22px; }
+  .app-shell .welcome-row h2 { font-size: 24px; line-height: 1.2; }
+  .app-shell .welcome-row p { max-width: 240px; font-size: 12px; line-height: 1.5; }
+  .app-shell .last-analysis { display: none; }
+  .app-shell .metrics-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .app-shell .metric-card { min-height: 122px; padding: 14px; }
+  .app-shell .metric-card > span { margin-top: 28px; font-size: 8px; letter-spacing: 1px; }
+  .app-shell .metric-card strong { font-size: 25px; }
+  .app-shell .metric-card small { font-size: 9px; line-height: 1.35; }
+  .app-shell .analysis-grid, .app-shell .lower-grid { grid-template-columns: 1fr; gap: 10px; }
+  .app-shell .panel { padding: 18px; }
+  .app-shell .panel h3 { font-size: 16px; }
+  .app-shell .dropzone { height: 126px; }
+  .app-shell .upload-footer { flex-wrap: wrap; gap: 8px 13px; }
+  .app-shell .score-wrap { align-items: center; gap: 14px; margin: 23px 0 19px; }
+  .app-shell .score-ring { width: 96px; height: 96px; }
+  .app-shell .score-ring:before { width: 75px; height: 75px; }
+  .app-shell .score-ring strong { font-size: 26px; }
+  .app-shell .score-copy p { font-size: 10px; }
+  .app-shell .skill-row { grid-template-columns: 105px 1fr 22px; gap: 8px; margin: 15px 0; }
+  .app-shell .skill-name strong { font-size: 11px; }
+  .app-shell .skill-name span { font-size: 9px; }
+  .app-shell .page-section { padding-top: 30px; }
+  .app-shell .page-intro { align-items: flex-start; gap: 13px; margin-bottom: 22px; }
+  .app-shell .page-intro h2 { font-size: 29px; line-height: 1.1; }
+  .app-shell .page-intro p { font-size: 11px; line-height: 1.5; }
+  .app-shell .page-intro .count-badge { flex: 0 0 auto; font-size: 9px; }
+  .app-shell .resume-insights { gap: 8px; }
+  .app-shell .resume-insights > div { padding: 13px; }
+  .app-shell .resume-insights strong { font-size: 22px; }
+  .app-shell .resume-row { grid-template-columns: 29px 1fr 55px 20px; gap: 7px; padding: 13px 10px; }
+  .app-shell .resume-row > div:nth-child(4) { display: none; }
+  .app-shell .resume-row strong { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app-shell .resume-row small { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app-shell .row-label { font-size: 7px; }
+  .app-shell .row-score { font-size: 10px; }
+  .app-shell .resume-toolbar { gap: 8px; }
+  .app-shell .search-field { width: 100%; }
+  .app-shell .search-field input { width: 100%; min-width: 0; }
+  .app-shell .filter-tabs { width: 100%; }
+  .app-shell .filter-tabs button { flex: 1; font-size: 9px; padding: 8px 3px; }
+  .app-shell .compare-controls { padding: 15px; }
+  .app-shell .compare-summary { grid-template-columns: 1fr 1fr; }
+  .app-shell .compare-summary .compare-score:first-child { grid-column: span 2; }
+  .app-shell .compare-score { padding: 15px; }
+  .app-shell .compare-score strong { font-size: 25px; }
+  .app-shell .compare-columns { grid-template-columns: 1fr; }
+  .app-shell .recommendation-layout { grid-template-columns: 1fr; }
+  .app-shell .recommendation-header { padding: 18px; gap: 8px; }
+  .app-shell .recommendation-row { grid-template-columns: 28px 1fr 24px; padding: 17px 18px; gap: 9px; }
+  .app-shell .recommendation-row strong { font-size: 11px; line-height: 1.35; }
+  .app-shell .recommendation-row p { font-size: 9px; }
+  .app-shell .library-summary { padding: 15px; gap: 10px; }
+  .app-shell .library-summary-stat { padding-left: 12px; }
+  .app-shell .library-summary-stat b { font-size: 17px; }
+  .app-shell .library-controls { align-items: stretch; flex-direction: column; }
+  .app-shell .category-tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .app-shell .category-tabs button { flex: 0 0 auto; font-size: 9px; }
+  .app-shell .library-grid, .app-shell .settings-grid { grid-template-columns: 1fr; }
+  .app-shell .settings-card { gap: 13px; }
+  .app-shell footer { padding: 0 0 8px; line-height: 1.5; }
+}

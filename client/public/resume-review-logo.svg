@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 72">
+  <rect x="2" y="4" width="64" height="64" rx="16" fill="#5266d9"/>
+  <path d="M18 17h18c8 0 12 4 12 10 0 4-2 7-6 9l8 11H38l-7-10h-5v10h-8V17Zm8 7v8h9c3 0 5-2 5-4s-2-4-5-4h-9Z" fill="#fff"/>
+  <path d="M16 51h32" stroke="#b7c0ff" stroke-width="3" stroke-linecap="round"/>
+  <text x="84" y="34" fill="#292b33" font-family="Georgia,serif" font-size="21" font-weight="600">Resume</text>
+  <text x="84" y="57" fill="#292b33" font-family="DM Sans, sans-serif" font-size="21" font-weight="700">Review</text>
+</svg>
