@@ -15,7 +15,10 @@ const upload = multer({ limits: { fileSize: 10 * 1024 * 1024 }, fileFilter: (_, 
 const skillCatalog = ['JavaScript', 'React', 'Node.js', 'MongoDB', 'Express', 'HTML', 'CSS', 'Python', 'Git', 'SQL', 'REST API', 'TypeScript']
 const suggestions = ['Add measurable outcomes to project descriptions.', 'Strengthen the professional summary with your target role.', 'Include links to relevant projects or a portfolio.']
 
-const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((origin) => origin.trim()).filter(Boolean)
+const allowedOrigins = [...new Set([
+  'https://resumeanalysis-pi.vercel.app',
+  ...(process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((origin) => origin.trim()).filter(Boolean),
+])]
 app.set('trust proxy', 1)
 app.use(cors({ origin: (origin, callback) => { if (!origin || allowedOrigins.includes(origin)) return callback(null, true); callback(new Error('Origin is not allowed.')) } }))
 app.use(express.json({ limit: '50kb' }))
