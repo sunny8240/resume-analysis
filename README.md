@@ -1,15 +1,39 @@
-# Resume Review
+# Resume Analysis · PDF resume review
 
-MERN mini project for the School of Computer Applications synopsis. The project is intentionally split into independent frontend and backend applications.
+A MERN application for reviewing a text-based PDF resume. Candidates can see which skills the parser detected, review suggestions, and revisit saved results. Reviewers and administrators can inspect submissions across accounts.
 
-## Structure
+**React · Vite · Express · Node.js · MongoDB · JWT · Multer**
 
-- `client/` React + Vite dashboard
-- `server/` Express API with MongoDB connection and PDF analysis
+## How a review works
 
-## Run separately
+1. A signed-in user uploads a PDF of up to 10 MiB through the [React dashboard](client/).
+2. The [Express API](server/src/index.js) extracts the text and checks it against a predefined skills list.
+3. The API calculates a score from skill matches and text length, then stores the extracted text and result in MongoDB.
 
-Frontend:
+The rule-based score can miss synonyms or match partial words. It does not predict hiring outcomes. Use a synthetic resume when trying the app because the database retains extracted text.
+
+## Access and API behavior
+
+| Endpoint | Behavior |
+| --- | --- |
+| `GET /api/health` | Reports that the API is running. It does not check database connectivity. |
+| `POST /api/analyze` | Requires authentication and a multipart PDF field named `resume`. |
+| `GET /api/analyses` | Returns the latest 50 accessible records. Candidates see their own history. Reviewers and admins can see all users’ records. |
+| `DELETE /api/analyses/:id` | An owner can delete their record. An administrator can delete any record. |
+
+## Local setup
+
+Install Node.js and npm, and start MongoDB locally or use Atlas. Run the following in PowerShell from the repository root.
+
+```powershell
+cd server
+npm install
+Copy-Item .env.example .env
+```
+
+Set `MONGODB_URI`, a private `JWT_SECRET`, and `CLIENT_ORIGIN=http://localhost:5173` in the server environment file. Start the API with `npm run dev`. The default port is 5000.
+
+In a second terminal at the repository root, start the dashboard.
 
 ```powershell
 cd client
@@ -17,20 +41,7 @@ npm install
 npm run dev
 ```
 
-Backend:
-
-```powershell
-cd server
-Copy-Item .env.example .env
-npm install
-npm run dev
-```
-
-The API runs on `http://localhost:5000`. Use `GET /api/health` to check it and `POST /api/analyze` with a `resume` PDF field to analyze a resume. MongoDB is used for the persistence-ready architecture; the analysis route remains available when MongoDB is not running.
-
-The application includes account registration/login, JWT sessions, candidate ownership rules, reviewer/admin roles, rate limiting, PDF text extraction, and persisted analysis history. Set a strong `JWT_SECRET` in `server/.env` before presenting or deploying it.
-
-To provision an administrator after MongoDB is running, set the `ADMIN_*` values in `.env` and run `npm run seed:admin` from `server/`. New public registrations are candidates by default; reviewer and admin access is intentionally controlled by the server.
+Register a candidate account and upload a sample text PDF. Verify the result is still in the history after signing in again. To create an administrator, configure the server’s `ADMIN_*` variables and run `npm run seed:admin` in `server/`.
 
 ## Deploy to Render and Vercel
 
